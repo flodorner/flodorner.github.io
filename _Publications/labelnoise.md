@@ -5,6 +5,8 @@ permalink: /Publication/labelnoise
 excerpt: 'When building a test set for binary classification from noisy label, how many labels to collect per data point? Surprisingly under a simple budget constraint, the answer is a single label.'
 date: 2024-02-03
 venue: "ICML 2024"
+venue_short: 'ICML'
+year: 2024
 paperurl: 'https://arxiv.org/pdf/2402.02249.pdf'
 authors: "<strong>Florian E. Dorner</strong>, Moritz Hardt"
 selected: true

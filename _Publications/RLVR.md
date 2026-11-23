@@ -4,7 +4,9 @@ collection: Publications
 permalink: /Publication/RLVR
 excerpt: 'How do systematic verification errors affect reinforcement learning with verifiable rewards?'
 date: 2026-04-06
-venue: 'arxiv preprint'
+venue: 'COLM 2026'
+venue_short: 'COLM'
+year: 2026
 paperurl: 'https://arxiv.org/abs/2605.02909'
 authors: " Kazuki Egashira, Mark Vero, Jasper Dekoninck,  <strong>Florian E. Dorner</strong>, Robin Staab, Martin Vechev"
 ---

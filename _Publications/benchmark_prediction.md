@@ -5,6 +5,8 @@ permalink: /Publication/benchmark_prediction
 excerpt: 'Can we reliably predict LLM performance using small amounts of data?'
 date: 2025-06-09
 venue: 'NeurIPS 2025'
+venue_short: 'NeurIPS'
+year: 2025
 paperurl: 'https://arxiv.org/abs/2506.07673'
 authors: "Guanhua Zhang, <strong>Florian E. Dorner</strong>, and Moritz Hardt"
 selected: true

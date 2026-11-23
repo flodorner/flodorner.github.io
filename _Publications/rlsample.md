@@ -5,6 +5,8 @@ permalink: /Publication/rlsample
 excerpt: 'How has sample efficiency in deep reinforcement learning improved over time?'
 date: 2021-02-09
 venue: 'arxiv preprint'
+venue_short: 'Preprint'
+year: 2021
 paperurl: 'https://arxiv.org/pdf/2102.04881.pdf'
 authors: "<strong>Florian E. Dorner</strong>"
 ---

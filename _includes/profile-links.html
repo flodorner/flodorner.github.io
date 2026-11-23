@@ -1,0 +1,24 @@
+{%- assign a = site.author -%}
+<ul class="profile-links">
+  {%- if a.email %}
+  <li><a href="mailto:{{ a.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a></li>
+  {%- endif %}
+  {%- if a.googlescholar %}
+  <li><a href="{{ a.googlescholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>
+  {%- endif %}
+  {%- if a.github %}
+  <li><a href="https://github.com/{{ a.github }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+  {%- endif %}
+  {%- if a.linkedin %}
+  <li><a href="https://www.linkedin.com/in/{{ a.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+  {%- endif %}
+  {%- if a.arxiv %}
+  <li><a href="{{ a.arxiv }}" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a></li>
+  {%- endif %}
+  {%- if a.orcid %}
+  <li><a href="{{ a.orcid }}" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a></li>
+  {%- endif %}
+  {%- if site.cv_url %}
+  <li><a href="{{ site.cv_url }}" target="_blank" rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i>CV</a></li>
+  {%- endif %}
+</ul>

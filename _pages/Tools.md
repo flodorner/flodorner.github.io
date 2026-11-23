@@ -2,7 +2,7 @@
 layout: archive
 title: "Tools"
 permalink: /Tools/
-author_profile: true
+author_profile: false
 ---
 
 {% include base_path %}

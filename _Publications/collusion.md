@@ -5,7 +5,9 @@ permalink: /Publication/collusion
 excerpt: 'How realistic is the prospect of pricing algorithms learning to collude?'
 date: 2021-08-08
 venue: 'arxiv preprint'
-paperurl: 'https://arxiv.org/ftp/arxiv/papers/2110/2110.04740.pdf'
+venue_short: 'Preprint'
+year: 2021
+paperurl: 'https://arxiv.org/abs/2110.04740'
 authors: "<strong>Florian E. Dorner</strong>"
 ---
 

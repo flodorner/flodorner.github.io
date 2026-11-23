@@ -1,104 +1,1090 @@
-/* Remove bullets and left indent; tidy spacing */
-.pub-list {
-    list-style: none;
-    margin: 0 0 1.25rem;
-    padding-left: 0;
+/* ==========================================================================
+   Layout revamp: single centered column, profile hero, card-free publication
+   list with venue tags in a left rail. Pine-green accent on warm paper.
+
+   Colour lives in CSS custom properties so the page can switch theme at
+   runtime. The SCSS variables in _variables.scss still feed the upstream
+   minimal-mistakes rules, which compile to fixed values; the overrides at the
+   bottom of this file re-point the ones that are actually visible.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Theme tokens
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --paper:        #{$paper};
+  --surface:      #{$surface};
+  --ink:          #{$ink};
+  --ink-muted:    #{$ink-muted};
+  --ink-faint:    #{$ink-faint};
+  --rule:         #{$rule};
+
+  --accent:       #{$accent};
+  --accent-hover: #{$accent-dark};
+  --accent-tint:  #{$accent-tint};
+  --accent-line:  #{rgba($accent, 0.3)};
+  --accent-rule:  #{rgba($accent, 0.35)};
+  --accent-halo:  #{rgba($accent, 0.18)};
+  /* Text and icons sitting on top of a filled accent swatch. */
+  --on-accent:    #fff;
+
+  --code-bg:      #f4f6f3;
+  --notice-bg:    #f3f5f2;
 }
 
-.pub-entry {
-    margin: 0 0 1.1rem;
+/* Dark tokens, defined once and applied from both the system preference and an
+   explicit choice. The media query is guarded so that picking light always
+   wins over a dark OS setting. */
+@mixin dark-tokens {
+  color-scheme: dark;
+
+  --paper:        #121714;
+  --surface:      #1a211d;
+  --ink:          #e4eae6;
+  --ink-muted:    #a2b0aa;
+  --ink-faint:    #86948d;
+  --rule:         #2a332e;
+
+  --accent:       #4ec49c;
+  --accent-hover: #7adcb8;
+  --accent-tint:  #18271f;
+  --accent-line:  rgba(78, 196, 156, 0.32);
+  --accent-rule:  rgba(78, 196, 156, 0.4);
+  --accent-halo:  rgba(78, 196, 156, 0.2);
+  /* The accent is light in dark mode, so filled swatches need dark text. */
+  --on-accent:    #0d1613;
+
+  --code-bg:      #1c2420;
+  --notice-bg:    #1a211d;
 }
 
-/* Optional niceties (adjust to taste) */
-.pub-title {
-    margin: 0;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-tokens;
+  }
 }
 
-.pub-authors,
-.pub-meta {
-    margin: .2rem 0;
-    color: #555;
+:root[data-theme="dark"] {
+  @include dark-tokens;
 }
 
-.pub-links {
-    margin-top: .15rem;
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+/* Sticky footer. The theme reserves 9em of body padding and pins the footer
+   with `position: absolute; bottom: 0`, which leaves a ~216px dead band above
+   it whenever the footer is shorter than the reserve. A flex column puts the
+   footer back in flow directly after the content while still holding it at the
+   bottom of the viewport on short pages. */
+html {
+  /* Percentage min-height on body needs a resolved height here. Using 100vh on
+     body instead leaves ~238px of phantom scroll area below the footer. */
+  height: 100%;
 }
 
-.pub-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: .6rem;
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-bottom: 0;
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
-/* Thin boxed "pills" for the PDF / Abstract / Code / … links, no underline. */
-.pub-links a,
-.pub-abstract > summary {
-    display: inline-block;
+#main {
+  flex: 1 0 auto;
+  margin-top: 1.5em;
+}
+
+.page__footer {
+  position: static;
+  float: none;
+  flex: 0 0 auto;
+  margin-top: 3em;
+}
+
+/* Centered reading column on pages that do not render the author sidebar. */
+#main.layout--centered {
+  max-width: 56em;
+
+  .page,
+  .archive {
+    width: 100%;
+    float: none;
+    margin-left: 0;
     margin-right: 0;
-    padding: .1rem .5rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    color: $link-color;
-    line-height: 1.5;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .page .page__inner-wrap {
+    width: 100%;
+    float: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .page__content,
+  .page__meta,
+  .page__share {
+    width: 100%;
+    float: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* Section headings, set lowercase and quiet like the reference layout. */
+.section-heading {
+  margin: 2.6rem 0 1rem;
+  font-size: 1.45em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+
+  a {
+    color: inherit;
     text-decoration: none;
 
     &:hover {
-        text-decoration: none;
-        border-color: #bbb;
-        background: #f7f7f7;
+      color: var(--accent);
+      text-decoration: none;
     }
+  }
 }
 
-/* "Abstract" toggle: a link-styled <summary> that sits in the links row and
-   expands the abstract on its own full-width line below. No JavaScript. */
-.pub-abstract {
-    display: contents;
+/* --------------------------------------------------------------------------
+   Masthead / navigation
+   -------------------------------------------------------------------------- */
+
+.masthead {
+  border-bottom: 1px solid var(--rule);
+  /* Opaque: the bar is fixed and content scrolls under it. */
+  background: var(--paper);
 }
 
-.pub-abstract > summary {
-    order: -1; /* show "Abstract" before PDF, while the body stays at the row's end */
-    cursor: pointer;
-    list-style: none;
+/* Brand hard left, page links hard right, aligned with the content column. */
+.masthead__inner-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 56em;
+  padding: 0 1em;
+  height: $masthead-height;
 
-    &::-webkit-details-marker {
-        display: none;
-    }
-}
-
-.pub-abstract > .pub-abstract-body {
-    width: 100%;
-    margin-top: .35rem;
-    color: #555;
-    font-size: $type-size-6;
-}
-
-.pub-abstract:not([open]) > .pub-abstract-body {
+  &:before,
+  &:after {
     display: none;
+  }
 }
 
-/* On viewports wider than the ~1280px content container, the fixed author
-   sidebar's width scaled with the viewport and drifted over the content column,
-   covering the top publications' links. Cap its width so it stays out of the
-   content column, and keep social-link click targets on the icon + label. */
-@include breakpoint($large) {
-    .sidebar {
-        max-width: 200px;
+.masthead__brand {
+  flex: 0 0 auto;
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+}
+
+.masthead__menu {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.greedy-nav {
+  background: transparent;
+  min-width: 0;
+  /* The overflow button is `position: absolute; height: 100%`, so once every
+     link has moved into the hidden menu the nav collapses to zero height and
+     the button becomes unclickable. Keep a floor under it. */
+  min-height: 2rem;
+
+  a {
+    font-size: 0.95em;
+    font-weight: 400;
+    color: var(--ink-muted);
+
+    &:hover {
+      color: var(--accent);
     }
+  }
+
+  /* `display: table` plus auto left margin right-aligns the shrink-to-fit
+     list without giving it a percentage width, which the greedy-navigation
+     script would read as permanent overflow and collapse into the menu. */
+  .visible-links {
+    margin-left: auto;
+
+    li:first-child {
+      font-weight: 400;
+    }
+
+    a:before {
+      height: 2px;
+      background: var(--accent);
+    }
+  }
+
+  button {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  /* The button is `position: absolute; right: 0`, so right-aligned links would
+     slide underneath it. Reserve its width while it is on screen. */
+  button:not(.hidden) + .visible-links {
+    margin-right: 3.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Profile hero
+   -------------------------------------------------------------------------- */
+
+.profile-hero {
+  margin-bottom: 0.5rem;
+
+  &:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+.profile-hero__name {
+  margin: 0 0 0.3rem;
+  font-size: 2.3em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.profile-hero__tagline {
+  margin: 0 0 1rem;
+  font-size: 1.02em;
+  color: var(--ink-muted);
+}
+
+.profile-hero__card {
+  width: 14.5rem;
+  margin: 0 0 1.25rem 2rem;
+  float: right;
+  text-align: center;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+}
+
+.profile-hero__address {
+  margin-top: 0.7rem;
+  font-size: 0.82em;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  text-align: center;
+
+  a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+
+    &:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
+    }
+  }
+}
+
+.profile-hero__bio p {
+  margin: 0 0 0.9rem;
+  font-size: 1em;
+  line-height: 1.68;
+}
+
+/* Icon row under the bio. */
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 0.82em;
+    color: var(--ink-muted);
+    text-decoration: none;
+    background: var(--paper);
+
+    &:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-tint);
+      text-decoration: none;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Job-market banner
+   -------------------------------------------------------------------------- */
+
+.job-market {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.5rem;
+  margin: 1.1rem 0 0;
+  /* Stay in the text column. Being a flex container already makes this dodge
+     the float, but the cap also holds once the text column grows past the
+     bottom of the portrait. */
+  max-width: calc(100% - 16.5rem);
+  padding: 0.5rem 0.6rem 0.5rem 0.85rem;
+  border: 1px solid var(--accent-rule);
+  border-radius: 999px;
+  background: var(--accent-tint);
+
+  p {
+    /* Shrink to share the row with the dot instead of wrapping below it. */
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.9em;
+    line-height: 1.45;
+    /* If it ever does wrap, split the lines evenly rather than stranding a
+       single word on the second one. */
+    text-wrap: balance;
+  }
+
+  strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+}
+
+.job-market-dot {
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.22rem var(--accent-halo);
+}
+
+.job-market-sep {
+  color: var(--ink-faint);
+}
+
+.job-market-roles {
+  color: var(--ink-muted);
+}
+
+/* `.archive a` underlines every link in the content column, so the button
+   needs the extra class to win. */
+.archive .job-market-cv,
+.job-market-cv {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--accent-hover);
+    color: var(--on-accent);
+    text-decoration: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   News
+   -------------------------------------------------------------------------- */
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.93em;
+  line-height: 1.6;
+}
+
+.news-date {
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.news-text {
+  color: var(--ink);
+
+  p {
+    margin: 0;
+    font-size: inherit;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Publications
+   -------------------------------------------------------------------------- */
+
+.pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-entry {
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--rule);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.pub {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0 1.1rem;
+  align-items: start;
+}
+
+/* Left rail: venue pill plus optional qualifier. */
+.pub-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding-top: 0.15rem;
+}
+
+.pub-venue {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.3rem;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 4px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 0.78em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pub-venue-year {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.pub-badge {
+  display: inline-block;
+  padding: 0.1rem 0.42rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-size: 0.72em;
+  line-height: 1.35;
+}
+
+.pub-award {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.pub-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.04em;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+}
+
+.pub-authors {
+  margin: 0 0 0.4rem;
+  font-size: 0.9em;
+  line-height: 1.55;
+  color: var(--ink-muted);
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.85rem;
+}
+
+/* Quiet text links rather than boxes, so the venue pill stays the only chip. */
+.pub-links > a,
+.pub-details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.84em;
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+}
+
+/* Collapsible abstract. The toggle sits inline at the end of the quick-link
+   row; opening it promotes the whole <details> to a full-width row so the
+   panel stacks under its own summary.
+   (`display: contents` on <details> is not an option: Chrome's internal
+   ::details-content box then lays out ahead of the summary, putting the panel
+   above the control that opens it.) */
+.pub-details {
+  order: 99;
+  min-width: 0;
+}
+
+.pub-details[open] {
+  width: 100%;
+}
+
+.pub-details > summary {
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.pub-chevron {
+  transition: transform 0.15s ease-in-out;
+}
+
+.pub-details[open] > summary .pub-chevron {
+  transform: rotate(180deg);
+}
+
+.pub-details > .pub-details-body {
+  margin-top: 0.55rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 2px solid var(--accent-rule);
+  background: var(--surface);
+  border-radius: 0 4px 4px 0;
+}
+
+.pub-details:not([open]) > .pub-details-body {
+  display: none;
+}
+
+.pub-venue-full {
+  margin: 0 0 0.4rem;
+  font-size: 0.84em;
+  color: var(--ink-muted);
+}
+
+.pub-abstract {
+  font-size: 0.88em;
+  line-height: 1.62;
+  color: var(--ink-muted);
+
+  p {
+    margin: 0;
+    font-size: inherit;
+  }
+}
+
+/* Year grouping on the full publications page. */
+.pub-year {
+  margin: 1.9rem 0 0.2rem;
+  font-size: 1.05em;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+
+  &:first-of-type {
+    margin-top: 0.6rem;
+  }
+}
+
+/* "All publications" style link. */
+.archive .more-link,
+.more-link {
+  display: inline-block;
+  margin-top: 1.1rem;
+  font-size: 0.92em;
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Contact note and footer
+   -------------------------------------------------------------------------- */
+
+.page__footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-muted);
+
+  footer {
+    padding-top: 1.5em;
+    padding-bottom: 1.5em;
+  }
+
+  a {
+    color: var(--ink-muted);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.page__footer-copyright {
+  font-size: 0.78em;
+  line-height: 1.6;
+}
+
+.footer-cols {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  /* rem, not em: this element shrinks its own font-size, and `em` here would
+     resolve the column width against that smaller size. */
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  font-size: 0.78em;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.footer-col {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.footer-col--address {
+  flex: 0 1 auto;
+  text-align: right;
+}
+
+@media screen and (max-width: 48em) {
+  .footer-cols {
+    flex-direction: column;
+  }
+
+  /* Once the row becomes a column, `flex: 1 1 16rem` would size the *height*
+     of each block and grow it, leaving a tall void between the two. */
+  .footer-col {
+    flex: 0 0 auto;
+  }
+
+  .footer-col--address {
+    text-align: left;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pages that still use the author sidebar
+   -------------------------------------------------------------------------- */
+
+@include breakpoint($large) {
+  .sidebar {
+    max-width: 200px;
+  }
 }
 
 .author__urls a {
-    display: inline-block;
+  display: inline-block;
 }
 
-/* Small badge next to titles, if you use venue_short/badge */
-.pub-label {
-    display: inline-block;
-    margin-bottom: .15rem;
-    padding: .05rem .5rem;
-    border: 1px solid #ddd;
-    border-radius: 999px;
-    font-size: .85em;
-    white-space: nowrap;
+/* --------------------------------------------------------------------------
+   Narrow screens
+   -------------------------------------------------------------------------- */
+
+@media screen and (max-width: 48em) {
+  .masthead__inner-wrap {
+    gap: 0.5rem;
+  }
+
+  .masthead__brand {
+    font-size: 0.95em;
+  }
+
+  .greedy-nav a {
+    margin: 0 0.5rem;
+    font-size: 0.9em;
+  }
+
+  /* Source order puts the portrait first so it can float right on desktop;
+     on a narrow screen the name should still lead. */
+  .profile-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile-hero__name {
+    order: 1;
+    font-size: 1.9em;
+    text-align: center;
+  }
+
+  .profile-hero__tagline {
+    order: 2;
+    text-align: center;
+  }
+
+  .profile-hero__card {
+    order: 3;
+    width: 10rem;
+    margin: 0 auto 1.25rem;
+    float: none;
+  }
+
+  .profile-hero__bio {
+    order: 4;
+  }
+
+  .profile-links {
+    order: 5;
+    justify-content: center;
+  }
+
+  .pub {
+    grid-template-columns: 1fr;
+    gap: 0.4rem 0;
+  }
+
+  .pub-tags {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .news-item {
+    grid-template-columns: 1fr;
+    gap: 0.15rem 0;
+  }
+
+  .job-market {
+    /* Without an explicit order it defaults to 0 and jumps above the name. */
+    order: 6;
+    max-width: none;
+    border-radius: 14px;
+    padding: 0.7rem 0.9rem;
+  }
+
+  /* Too narrow to keep both halves on one line without breaking the headline
+     mid-phrase, so stack them and drop the separator. */
+  .job-market-sep {
+    display: none;
+  }
+
+  .job-market-roles {
+    display: block;
+  }
+
+  .job-market-dot {
+    align-self: flex-start;
+    margin-top: 0.4rem;
+  }
+
+  .archive .job-market-cv,
+  .job-market-cv {
+    margin-left: 0;
+  }
 }
 
+/* --------------------------------------------------------------------------
+   Upstream theme overrides
+
+   The minimal-mistakes rules below compile to fixed light-mode colours from
+   the SCSS variables, so each visible one has to be re-pointed at a token for
+   the dark theme to be complete.
+   -------------------------------------------------------------------------- */
+
+html {
+  background-color: var(--paper);
+}
+
+/* The base link colour compiles to the light accent, which is unreadable on a
+   dark ground. Everything with its own colour rule out-ranks this.
+
+   Deliberately no `:visited` rule: `a:visited` has the same specificity as a
+   component rule like `.profile-links a` and would win on source order, so a
+   link the browser has recorded (a clicked `mailto:` in particular) would stop
+   matching its neighbours. */
+a {
+  color: var(--accent);
+
+  &:hover {
+    color: var(--accent-hover);
+  }
+}
+
+/* Overflow menu behind the hamburger on narrow screens. */
+.greedy-nav .hidden-links {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+
+  a {
+    color: var(--ink);
+
+    &:hover {
+      color: var(--accent);
+      background: var(--accent-tint);
+    }
+  }
+
+  &:before {
+    border-color: var(--rule) transparent;
+  }
+
+  &:after {
+    border-color: var(--surface) transparent;
+  }
+}
+
+/* Inline code, should any abstract ever contain it. */
+p > code,
+a > code,
+li > code,
+td > code {
+  background: var(--code-bg);
+  color: var(--ink);
+}
+
+/* Individual publication pages. */
+.page__title {
+  color: var(--ink);
+}
+
+.page__content {
+  color: var(--ink);
+}
+
+.page__meta,
+.page__meta a {
+  color: var(--ink-faint);
+}
+
+.pagination li a {
+  color: var(--ink-muted);
+  border-color: var(--rule);
+  background: transparent;
+
+  &:hover {
+    color: var(--accent);
+  }
+
+  &.current {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+
+  &.disabled {
+    color: var(--ink-faint);
+  }
+}
+
+.pagination--pager {
+  color: var(--ink-muted);
+  border-color: var(--rule);
+
+  &:hover {
+    color: var(--accent);
+  }
+
+  &.disabled {
+    color: var(--ink-faint);
+    border-color: var(--rule);
+  }
+}
+
+/* Notices (browser-upgrade banner, 404 copy). */
+.notice,
+.notice--primary,
+.notice--info,
+.notice--warning,
+.notice--success,
+.notice--danger {
+  background-color: var(--notice-bg);
+  color: var(--ink-muted);
+}
+
+/* Author sidebar, still rendered on the 404 and sitemap pages. */
+.author__name,
+.author__content {
+  color: var(--ink);
+}
+
+.author__bio,
+.author__urls a,
+.author__urls li {
+  color: var(--ink-muted);
+}
+
+.author__urls {
+  background: var(--surface);
+
+  &:before {
+    border-color: var(--rule) transparent;
+  }
+
+  &:after {
+    border-color: var(--surface) transparent;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+}
+
+.btn--inverse {
+  color: var(--ink-muted) !important;
+  background-color: var(--surface);
+  border-color: var(--rule);
+}
+
+/* --------------------------------------------------------------------------
+   Theme toggle
+   -------------------------------------------------------------------------- */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-tint);
+  }
+
+  /* Show the icon for the theme the button switches *to*. */
+  .theme-toggle__dark {
+    display: inline;
+  }
+
+  .theme-toggle__light {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle {
+    .theme-toggle__dark {
+      display: none;
+    }
+
+    .theme-toggle__light {
+      display: inline;
+    }
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  .theme-toggle__dark {
+    display: none;
+  }
+
+  .theme-toggle__light {
+    display: inline;
+  }
+}
+
+:root[data-theme="light"] .theme-toggle {
+  .theme-toggle__dark {
+    display: inline;
+  }
+
+  .theme-toggle__light {
+    display: none;
+  }
+}

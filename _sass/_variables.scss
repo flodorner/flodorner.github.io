@@ -49,24 +49,24 @@ $masthead-height            : 50px;
    Colors
    ========================================================================== */
 
-$gray                       : #7a8288;
+$gray                       : #6d7a78;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
 $light-gray                 : mix(#fff, $gray, 50%);
 $lighter-gray               : mix(#fff, $gray, 90%);
 
-$body-color                 : #fff;
-$background-color           : #fff;
-$code-background-color      : #fafafa;
+$body-color                 : #fdfdfb;
+$background-color           : #fdfdfb;
+$code-background-color      : #f4f6f3;
 $code-background-color-dark : $light-gray;
-$text-color                 : $dark-gray;
-$border-color               : $lighter-gray;
+$text-color                 : #22302d;
+$border-color               : #e2e7e3;
 
-$primary-color              : #7a8288;
+$primary-color              : #0f6b53;
 $success-color              : #62c462;
 $warning-color              : #f89406;
 $danger-color               : #ee5f5b;
-$info-color                 : #52adc8;
+$info-color                 : #0f6b53;
 
 /* brands */
 $behance-color              : #1769FF;
@@ -95,12 +95,23 @@ $youtube-color              : #bb0000;
 $xing-color                 : #006567;
 
 
+/* Revamp palette: pine-green accent on warm paper. */
+$accent                     : #0f6b53;
+$accent-dark                : #0a4a39;
+$accent-tint                : #eef4f1;
+$ink                        : #22302d;
+$ink-muted                  : #5c6b67;
+$ink-faint                  : #64716a;
+$rule                       : #e2e7e3;
+$surface                    : #f5f7f4;
+$paper                      : #fdfdfb;
+
 /* links */
-$link-color                 : $info-color;
+$link-color                 : #0f6b53;
 $link-color-hover           : mix(#000, $link-color, 25%);
-$link-color-visited         : mix(#fff, $link-color, 25%);
-$masthead-link-color        : $primary-color;
-$masthead-link-color-hover  : mix(#000, $primary-color, 25%);
+$link-color-visited         : $link-color;
+$masthead-link-color        : #22302d;
+$masthead-link-color-hover  : #0f6b53;
 
 
 /*

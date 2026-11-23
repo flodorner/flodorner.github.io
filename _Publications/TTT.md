@@ -5,6 +5,9 @@ permalink: /Publication/TTT
 excerpt: 'Recent improvements in LLM performance that go beyond compute scaling appear to be fully explained by training on benchmark-specific data'
 date: 2024-07-10
 venue: 'ICLR 2025 (Oral)'
+venue_short: 'ICLR'
+year: 2025
+award: 'Oral'
 paperurl: 'https://arxiv.org/pdf/2407.07890'
 authors: "Ricardo Dominguez-Olmedo, <strong>Florian E. Dorner</strong>, and Moritz Hardt"
 selected: true

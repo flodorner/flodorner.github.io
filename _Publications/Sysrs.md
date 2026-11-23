@@ -5,6 +5,8 @@ permalink: /Publication/Sysrs
 excerpt: 'How to efficiently identify the best model on a benchmark?'
 date: 2026-06-05
 venue: 'ICML 2026'
+venue_short: 'ICML'
+year: 2026
 paperurl: 'https://arxiv.org/abs/2606.07726'
 authors: "Zifan Lyu, Chahine Nejma, Tobias Wegel, Fanny Yang, <strong>Florian E. Dorner</strong>"
 ---

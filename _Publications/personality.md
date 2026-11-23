@@ -5,6 +5,8 @@ permalink: /Publication/personality
 excerpt: "Language models' answers to personality tests markedly deviate from typical human responses."
 date: 2023-10-11
 venue: 'Socially Responsible Language Modelling Research Workshop (at NeurIPS 2023)'
+venue_short: 'SoLaR Workshop'
+year: 2023
 paperurl: 'https://arxiv.org/pdf/2311.05297.pdf'
 authors: "<i><strong>Florian E. Dorner</strong>, Tom Sühr</i>, Samira Samadi, Augustin Kelava (<i>Equal contribution</i>)" 
 ---

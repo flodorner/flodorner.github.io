@@ -222,7 +222,7 @@ defaults:
       type: Publications
     values:
       layout: single
-      author_profile: true
+      author_profile: false
       share: true
       comments: true
   # _Tools
@@ -231,7 +231,7 @@ defaults:
       type: Tools
     values:
       layout: single
-      author_profile: true
+      author_profile: false
       share: true
       comments: true
 

@@ -5,6 +5,8 @@ permalink: /Publication/divprefs
 excerpt: 'Human preferences about judgments in text classification are not invariant accross demographic groups'
 date: 2024-06-09
 venue: 'Annual Meeting of the Association for Computational Linguistics 2024'
+venue_short: 'ACL'
+year: 2024
 paperurl: 'https://arxiv.org/abs/2406.05902'
 authors: "Emilia Agis Lerner, <strong>Florian E. Dorner</strong>, Elliott Ash, and Naman Goel"
 ---

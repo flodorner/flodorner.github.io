@@ -5,6 +5,8 @@ permalink: /Publication/federated
 excerpt: 'We show how to use peer-prediction mechanisms to prevent rational clients from adversarially manipulating updates in federated learning.'
 date: 2023-10-12
 venue: 'NeurIPS 2023'
+venue_short: 'NeurIPS'
+year: 2023
 paperurl: 'https://proceedings.neurips.cc/paper_files/paper/2023/file/182b39a4458fb4a9a8d6871a6671ff3e-Paper-Conference.pdf'
 authors: "<strong>Florian E. Dorner</strong>, Nikola Konstantinov, Georgi Pashaliev, Martin Vechev"
 ---

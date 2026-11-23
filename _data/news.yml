@@ -1,0 +1,9 @@
+# Items for the "news" section on the home page, newest first.
+# Each entry takes a short date label and a line of Markdown.
+# The section hides itself entirely while this list is empty.
+
+- date: "Dec. 2026"
+  text: "I will be giving an invited talk at the [AXIOM](https://axiom-neurips2026.github.io/) workshop at NeurIPS 2026 in Paris."
+
+- date: "Apr. 2026"
+  text: "I gave a talk at the [Agency in Collaborative Learning](https://simons.berkeley.edu/workshops/agency-collaborative-learning) workshop at the Simons Institute in Berkeley."

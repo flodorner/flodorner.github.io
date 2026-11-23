@@ -5,6 +5,9 @@ permalink: /Publication/fairnlp
 excerpt: 'We use LLMs and human to generate valid constraints for individual fairness in text classification.'
 date: 2023-02-01
 venue: 'ICLR 2023 (Top 25% Spotlight)'
+venue_short: 'ICLR'
+year: 2023
+award: 'Spotlight'
 paperurl: 'https://openreview.net/pdf?id=N_g8TT9Cy7f'
 authors: "<strong>Florian E. Dorner</strong>, Momchil Peychev, Nikola Konstantinov, Naman Goel, Elliott Ash, and Martin Vechev"
 ---

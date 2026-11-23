@@ -5,6 +5,9 @@ permalink: /Publication/construct-lexis
 excerpt: 'What do AI benchmarks actually claim to measure? An interactive network of the constructs, behavioral indicators and measurement instruments used across the AI evaluation literature.'
 date: 2026-11-01
 venue: 'NeurIPS 2026 (Evaluations and Datasets Track)'
+venue_short: 'NeurIPS'
+year: 2026
+badge: 'Datasets Track'
 paperurl: 'https://openreview.net/forum?id=oEjiodkMgU'
 authors: "Olawale Salaudeen, <strong>Florian E. Dorner</strong>, Tom Sühr, Sang Truong, Haoran Zhang, Patrick G. Bissett, James Fox, Marzyeh Ghassemi, Tom Hartvigsen, Peter Hase, Augustin Kelava, Suhas Mahesh, Margaret Mitchell, Jamelle Watson-Daniels, Sanmi Koyejo, and Angelina Wang"
 ---

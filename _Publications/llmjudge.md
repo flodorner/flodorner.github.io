@@ -5,6 +5,9 @@ permalink: /Publication/llmjudge
 excerpt: 'Model evaluations based on LLM judgements are often biased. After debiasing, the gains achievable from access to an LLM are limited.'
 date: 2024-10-17
 venue: 'ICLR 2025 (Oral)'
+venue_short: 'ICLR'
+year: 2025
+award: 'Oral'
 paperurl: 'https://arxiv.org/abs/2410.13341.pdf'
 authors: "<strong>Florian E. Dorner</strong>, Vivian Y. Nastl, and Moritz Hardt"
 selected: true
