@@ -7,7 +7,7 @@ date: 2023-10-11
 venue: 'Socially Responsible Language Modelling Research Workshop (at NeurIPS 2023)'
 venue_short: 'SoLaR Workshop'
 year: 2023
-paperurl: 'https://arxiv.org/pdf/2311.05297.pdf'
+paperurl: 'https://arxiv.org/abs/2311.05297v1'
 authors: "<i><strong>Florian E. Dorner</strong>, Tom Sühr</i>, Samira Samadi, Augustin Kelava (<i>Equal contribution</i>)" 
 ---
 

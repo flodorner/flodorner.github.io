@@ -389,6 +389,21 @@ body {
   }
 }
 
+/* With the CV button taking the right end there is no longer room for both
+   halves on one line, so stack the headline over the roles instead of letting
+   the line break land mid-phrase. */
+.job-market:has(.job-market-cv) {
+  border-radius: 18px;
+
+  .job-market-sep {
+    display: none;
+  }
+
+  .job-market-roles {
+    display: block;
+  }
+}
+
 .job-market-dot {
   flex: 0 0 auto;
   width: 0.5rem;
@@ -643,12 +658,6 @@ body {
   display: none;
 }
 
-.pub-venue-full {
-  margin: 0 0 0.4rem;
-  font-size: 0.84em;
-  color: var(--ink-muted);
-}
-
 .pub-abstract {
   font-size: 0.88em;
   line-height: 1.62;
@@ -863,9 +872,15 @@ body {
     margin-top: 0.4rem;
   }
 
+  /* Give the text the whole row so the button wraps underneath it, indented
+     to line up with the text past the dot (dot 0.5rem + gap 0.5rem). */
+  .job-market p {
+    flex-basis: calc(100% - 1rem);
+  }
+
   .archive .job-market-cv,
   .job-market-cv {
-    margin-left: 0;
+    margin-left: 1rem;
   }
 }
 
